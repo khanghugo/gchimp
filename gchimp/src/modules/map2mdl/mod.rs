@@ -83,6 +83,46 @@ pub fn convert_world_brush_entity(
     convert_map(&map, entity_option)
 }
 
+// pub fn convert_map_return_triangles(
+//     map: &map::Map,
+//     entity_option: &Map2MdlOption,
+// ) -> Result<Vec<(Vec<String>, Vec<smd::Triangle>)>, Map2MdlError> {
+//     if map.entities.is_empty() {
+//         return Err(Map2MdlError::EmptyMap);
+//     }
+
+//     let (simple_wad, wads) = generate_wad_info(map)?;
+
+//     // there is map_to_triangulated_smd
+//     // but it should not be used because that will pass the entire map geometry to the special texture processing function
+//     // if CONTENTWATER is used, the entire map is duplicated
+//     let (triangles, extra_textures) = map
+//         .entities
+//         .iter()
+//         .filter(|x| x.brushes.is_some()) // only work on entities with brush
+//         .map(|entity| {
+//             convert_entity_to_triangles(
+//                 || {
+//                     entity_to_triangulated_smd(entity, &simple_wad, false, false).map_err(|x| {
+//                         Map2MdlError::FailToConvertBrushToTriangles {
+//                             reason: x.to_string(),
+//                         }
+//                     })
+//                 },
+//                 &map.entities[0],
+//                 entity_option,
+//             )
+//         })
+//         .try_fold((Vec::new(), Vec::new()), |(mut tris, mut texs), res| {
+//             let (t, x) = res?;
+//             tris.extend(t);
+//             texs.extend(x);
+//             Ok::<_, Map2MdlError>((tris, texs))
+//         })?;
+
+//     Ok(partition_mesh2(triangles))
+// }
+
 // DRY for convert world brush entity and entire map
 fn convert_map(map: &map::Map, entity_option: &Map2MdlOption) -> Result<(), Map2MdlError> {
     if map.entities.is_empty() {
@@ -101,7 +141,7 @@ fn convert_map(map: &map::Map, entity_option: &Map2MdlOption) -> Result<(), Map2
         .map(|entity| {
             convert_entity_to_triangles(
                 || {
-                    entity_to_triangulated_smd(entity, &simple_wad, false).map_err(|x| {
+                    entity_to_triangulated_smd(entity, &simple_wad, false, false).map_err(|x| {
                         Map2MdlError::FailToConvertBrushToTriangles {
                             reason: x.to_string(),
                         }
@@ -429,7 +469,7 @@ fn convert_map2mdl_entity(
     let entity_option = verify_and_get_entity_options(entity)?;
     let (triangles, celshade_texture) = convert_entity_to_triangles(
         || {
-            entity_to_triangulated_smd(entity, simple_wad, false).map_err(|x| {
+            entity_to_triangulated_smd(entity, simple_wad, false, false).map_err(|x| {
                 Map2MdlError::FailToConvertBrushToTriangles {
                     reason: x.to_string(),
                 }

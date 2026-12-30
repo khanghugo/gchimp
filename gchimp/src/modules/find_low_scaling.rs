@@ -1,6 +1,5 @@
+use common::constants::NoRenderTexture;
 use map::Map;
-
-use common::constants::NO_RENDER_TEXTURE;
 
 pub fn find_low_scaling(map: &Map) {
     map.entities
@@ -16,7 +15,7 @@ pub fn find_low_scaling(map: &Map) {
                     brush.planes.iter().for_each(|plane| {
                         let plane_texture = plane.texture_name.get_string();
 
-                        if !NO_RENDER_TEXTURE.contains(&plane_texture.as_str()) {
+                        if !NoRenderTexture.contains(&plane_texture.as_str()) {
                         // hardcoded to care about default layer only
                         if entity.attributes.contains_key("_tb_layer") || entity.attributes.contains_key("_tb_id") {
                             return;

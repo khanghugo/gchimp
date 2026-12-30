@@ -54,6 +54,18 @@ pub struct Texture {
     pub flag: mdl::TextureFlag,
 }
 
+impl Default for Texture {
+    fn default() -> Self {
+        Self {
+            name: "black".into(),
+            dimensions: (16, 16),
+            image: vec![0; 16 * 16],
+            palette: [[0u8; 3]; 256],
+            flag: mdl::TextureFlag::empty(),
+        }
+    }
+}
+
 impl<S>
     From<(
         S,                        // Texture name

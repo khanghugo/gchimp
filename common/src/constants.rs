@@ -21,7 +21,7 @@ pub const ORIGIN_TEXTURE: &str = "ORIGIN";
 pub const CLIP_TEXTURE: &str = "CLIP";
 pub const CONTENTWATER_TEXTURE: &str = "CONTENTWATER";
 
-pub const NO_RENDER_TEXTURE: &[&str] = &[
+const NO_RENDER_TEXTURE: &[&str] = &[
     "NULL",
     "HINT",
     "AAATRIGGER",
@@ -53,9 +53,15 @@ lazy_static! {
         NO_RENDER_TEXTURE.iter().map(|t| t.to_uppercase()).collect();
 }
 
+lazy_static! {
+    static ref NO_RENDER_TEXTURE_LOWER: Vec<String> =
+        NO_RENDER_TEXTURE.iter().map(|t| t.to_lowercase()).collect();
+}
+
 impl NoRenderTexture {
     pub fn contains(&self, s: &str) -> bool {
-        NO_RENDER_TEXTURE.contains(&s) || NO_RENDER_TEXTURE_UPPER.iter().any(|t| t.as_str() == s)
+        NO_RENDER_TEXTURE_LOWER.iter().any(|t| t.as_str() == s)
+            || NO_RENDER_TEXTURE_UPPER.iter().any(|t| t.as_str() == s)
     }
 }
 

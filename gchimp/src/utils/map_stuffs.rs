@@ -22,12 +22,13 @@ pub fn map_to_triangulated_smd(
     map: &Map,
     wads: &SimpleWad,
     three_planes: bool,
+    ignore_wads: bool,
 ) -> eyre::Result<Vec<Triangle>> {
     let res = map
         .entities
         .par_iter()
         .filter(|entity| entity.brushes.is_some()) // for entities with brush only
-        .map(|entity| entity_to_triangulated_smd(entity, wads, three_planes))
+        .map(|entity| entity_to_triangulated_smd(entity, wads, three_planes, ignore_wads))
         .collect::<Vec<eyre::Result<Vec<Triangle>>>>();
 
     let err = res
@@ -51,6 +52,7 @@ pub fn entity_to_triangulated_smd(
     entity: &Entity,
     wads: &SimpleWad,
     three_planes: bool,
+    ignore_wads: bool,
 ) -> eyre::Result<Vec<Triangle>> {
     if entity.brushes.is_none() {
         return Err(eyre!("This entity does not contain any brushes."));
@@ -68,7 +70,7 @@ pub fn entity_to_triangulated_smd(
         // other stuffs like entity_to_triangulated_smd cares about UV
         // need to think about this problem deeply
         // the reason why this is even a problem is that brush expansion is done before convex hull clipping
-        .map(|brush| brush_to_triangulated_smd(brush, wads, three_planes, false)) //
+        .map(|brush| brush_to_triangulated_smd(brush, wads, three_planes, ignore_wads)) //
         .collect::<Vec<eyre::Result<Vec<Triangle>>>>();
 
     let err = res
@@ -790,7 +792,7 @@ mod test {
     #[test]
     fn sphere1() {
         let map = Map::from_file("/home/khang/gchimp/examples/map2prop/sphere.map").unwrap();
-        let triangles = map_to_triangulated_smd(&map, &devtex(), false).unwrap();
+        let triangles = map_to_triangulated_smd(&map, &devtex(), false, false).unwrap();
 
         let mut new_smd = Smd::new_basic();
         triangles.into_iter().for_each(|tri| {
@@ -805,7 +807,7 @@ mod test {
     #[test]
     fn sphere2() {
         let map = Map::from_file("/home/khang/gchimp/examples/map2prop/sphere2.map").unwrap();
-        let triangles = map_to_triangulated_smd(&map, &devtex(), false).unwrap();
+        let triangles = map_to_triangulated_smd(&map, &devtex(), false, false).unwrap();
 
         let mut new_smd = Smd::new_basic();
         triangles.into_iter().for_each(|tri| {
