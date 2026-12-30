@@ -6,6 +6,7 @@ mod join_mdl;
 mod light_scale;
 mod loop_wave;
 mod map2mdl;
+mod mdldsc;
 mod rename_texture;
 mod resmake;
 mod rotate_prop_static;
@@ -75,6 +76,7 @@ pub fn cli() -> CliRes {
         &smd_compile::SmdCompile,
         &rename_texture::RenameTexture,
         &join_mdl::JoinMdl,
+        &mdldsc::MdlDSC,
     ];
 
     let help = || {

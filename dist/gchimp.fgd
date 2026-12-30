@@ -52,3 +52,13 @@
     model_entity(string) : "Class name of model displaying entity" : "cycler_sprite"
 	target(target_destination) : "Optional entity origin" : ""
 ]
+
+@PointClass base(Targetname, Angles, RenderFields, ZHLT, TexLightType) = gchimp_mdldsc : "Direct shadow as model"
+[
+    model(string) : "Output file path" : "models/mdldsc.mdl"
+    sun(string) : "Sun angle" : "0 0 0"
+    s_grow(string) : "Shadow growth to fix unlit edge" : "0.25"
+    s_offset(string) : "Shadow offset along normal to fix Z-fighting" : "0.125"
+    rendermode(integer) : "Must be Texture(2)" : 2
+    renderamt(integer) : "Adjust shade opacity" : 192
+]
