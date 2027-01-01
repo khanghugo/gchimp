@@ -837,10 +837,12 @@ fn touch_entities(
         let mut model_displaying_entity = base_entity.clone();
 
         let path = option.output.with_file_name(model_name);
+        let path_str = path.display().to_string();
+        let path_str_fixed = path_str.replace("\\", "/"); // stupid fucking retarded windows fucktard gorilla programmer can't even figure out how to deal with this fucking dumb mothefucking bullshit fuck fuck fuck bitch ass bitch
 
         model_displaying_entity
             .attributes
-            .insert("model".into(), path.display().to_string());
+            .insert("model".into(), path_str_fixed);
 
         // also no brush
         model_displaying_entity.brushes = None;
